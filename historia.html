@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>React JS - Desarrollo de Interfaces Modernas</title>
+    <meta name="description" content="Aprende React JS, la biblioteca JavaScript más utilizada para crear interfaces modernas y dinámicas.">
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="mobil.css">
+    <style>
+      /* ===== TIMELINE ===== */
+      .timeline {
+        position: relative;
+        padding: 10px 0;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0; bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--react-blue), rgba(97,218,251,0.1));
+        transform: translateX(-50%);
+      }
+      .tl-item {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: calc(50% + 36px);
+        margin-bottom: 36px;
+        position: relative;
+      }
+      .tl-item.right {
+        justify-content: flex-start;
+        padding-right: 0;
+        padding-left: calc(50% + 36px);
+      }
+      .tl-dot {
+        position: absolute;
+        left: 50%;
+        top: 18px;
+        transform: translate(-50%, -50%);
+        width: 18px; height: 18px;
+        background: var(--react-blue);
+        border-radius: 50%;
+        border: 3px solid var(--react-dark);
+        box-shadow: 0 0 12px rgba(97,218,251,0.6);
+        z-index: 2;
+      }
+      .tl-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.15);
+        border-radius: 14px;
+        padding: 20px 22px;
+        max-width: 420px;
+        width: 100%;
+        transition: var(--transition);
+        position: relative;
+      }
+      .tl-card:hover {
+        border-color: rgba(97,218,251,0.4);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      }
+      .tl-year {
+        display: inline-block;
+        background: var(--react-blue);
+        color: var(--react-dark);
+        font-weight: 800;
+        font-size: 0.78rem;
+        padding: 2px 12px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        font-family: 'Oswald', sans-serif;
+        letter-spacing: 1px;
+      }
+      .tl-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.05rem;
+        color: var(--react-blue);
+        margin-bottom: 8px;
+      }
+      .tl-text {
+        color: rgba(255,255,255,0.72);
+        font-size: 0.85rem;
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      /* ===== HERO INTERNO ===== */
+      .inner-hero {
+        background: linear-gradient(135deg, #1a1d23 0%, var(--react-gray) 50%, #1a1d23 100%);
+        border-bottom: 1px solid rgba(97,218,251,0.12);
+        padding: 52px 0 44px;
+        position: relative;
+        overflow: hidden;
+      }
+      .inner-hero::before {
+        content: '';
+        position: absolute;
+        top: -60px; right: -60px;
+        width: 340px; height: 340px;
+        background: radial-gradient(circle, rgba(97,218,251,0.07) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .breadcrumb-item a { color: var(--react-blue); text-decoration: none; font-size: 0.83rem; }
+      .breadcrumb-item.active { color: var(--text-muted); font-size: 0.83rem; }
+      .breadcrumb-item + .breadcrumb-item::before { color: var(--text-muted); }
+
+      /* ===== FACT CARDS ===== */
+      .fact-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.12);
+        border-radius: 14px;
+        padding: 22px 20px;
+        text-align: center;
+        transition: var(--transition);
+      }
+      .fact-card:hover {
+        border-color: rgba(97,218,251,0.35);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+      }
+      .fact-icon {
+        font-size: 2rem;
+        color: var(--react-blue);
+        margin-bottom: 10px;
+        display: block;
+      }
+      .fact-num {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--react-blue);
+        line-height: 1;
+      }
+      .fact-label {
+        color: rgba(255,255,255,0.65);
+        font-size: 0.78rem;
+        margin-top: 4px;
+      }
+
+      /* ===== QUOTE ===== */
+      .react-quote {
+        background: linear-gradient(135deg, rgba(97,218,251,0.07), rgba(97,218,251,0.02));
+        border-left: 4px solid var(--react-blue);
+        border-radius: 0 12px 12px 0;
+        padding: 22px 26px;
+        margin: 10px 0;
+      }
+      .react-quote p {
+        font-size: 1.05rem;
+        font-style: italic;
+        color: rgba(255,255,255,0.85);
+        margin: 0 0 10px;
+        line-height: 1.7;
+      }
+      .react-quote cite {
+        font-size: 0.8rem;
+        color: var(--react-blue);
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      /* ===== FOUNDERS ===== */
+      .founder-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.12);
+        border-radius: 14px;
+        padding: 22px;
+        text-align: center;
+        transition: var(--transition);
+      }
+      .founder-card:hover {
+        border-color: rgba(97,218,251,0.35);
+        transform: translateY(-5px);
+      }
+      .founder-avatar {
+        width: 64px; height: 64px;
+        background: linear-gradient(135deg, var(--react-blue), rgba(97,218,251,0.4));
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 14px;
+        font-size: 1.6rem;
+        color: var(--react-dark);
+      }
+      .founder-name {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1rem;
+        color: var(--react-blue);
+        margin-bottom: 4px;
+      }
+      .founder-role {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* ===== VERSION TABLE ===== */
+      .version-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 6px;
+      }
+      .version-table th {
+        color: var(--react-blue);
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 10px 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid rgba(97,218,251,0.2);
+      }
+      .version-table td {
+        padding: 10px 16px;
+        background: var(--react-gray);
+        font-size: 0.84rem;
+        color: rgba(255,255,255,0.78);
+        border-top: 1px solid rgba(97,218,251,0.07);
+        border-bottom: 1px solid rgba(97,218,251,0.07);
+      }
+      .version-table td:first-child { border-radius: 8px 0 0 8px; border-left: 1px solid rgba(97,218,251,0.07); }
+      .version-table td:last-child  { border-radius: 0 8px 8px 0; border-right: 1px solid rgba(97,218,251,0.07); }
+      .version-table tr:hover td { background: rgba(97,218,251,0.07); }
+      .v-badge {
+        background: var(--react-blue);
+        color: var(--react-dark);
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 2px 10px;
+        border-radius: 20px;
+      }
+      .v-badge.latest {
+        background: #27c93f;
+        color: white;
+      }
+
+      /* ===== RESPONSIVE TIMELINE ===== */
+      @media (max-width: 768px) {
+        .timeline::before { left: 20px; }
+        .tl-item, .tl-item.right {
+          justify-content: flex-start;
+          padding-left: 54px;
+          padding-right: 0;
+        }
+        .tl-dot { left: 20px; }
+        .tl-card { max-width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-atom">
+      <div class="nucleus"></div>
+      <div class="orbit orbit-1"><div class="electron"></div></div>
+      <div class="orbit orbit-2"><div class="electron"></div></div>
+      <div class="orbit orbit-3"><div class="electron"></div></div>
+    </div>
+    <p class="loader-text">Cargando React JS...</p>
+  </div>
+
+  <!-- PARTICLES BACKGROUND -->
+  <div id="particles-bg"></div>
+
+  <!-- BANNER SUPERIOR -->
+  
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="row align-items-center py-3">
+
+        <!-- LOGO -->
+        <div class="col-md-3 text-center mb-2 mb-md-0" id="logo">
+          <a href="index.html" class="logo-link">
+            <svg class="react-logo-svg" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB">
+                <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/>
+                <circle cx="420.9" cy="296.5" r="45.7"/>
+              </g>
+            </svg>
+            <span class="logo-text">React<span class="logo-dot">JS</span></span>
+          </a>
+          <div class="logo-tagline">by Meta · Open Source</div>
+        </div>
+
+        <!-- NAVBAR -->
+        <div class="col-md-7 my-auto" id="menu">
+          <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+              <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                      <i class="bi bi-house-door me-1"></i>Inicio
+                    </a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="componentes.html" role="button" data-bs-toggle="dropdown">
+                      <i class="bi bi-grid me-1"></i>Aplicaciones
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="https://www.uxpin.com/studio/blog/reactjs-websites-examples/"><i class="bi bi-browser-chrome me-2"></i>Sistemas Web</a></li>
+                      <li><a class="dropdown-item" href="https://es.legacy.reactjs.org/community/examples.html"><i class="bi bi-phone me-2"></i>Web Apps</a></li>
+                      <li><hr class="dropdown-divider border-secondary"></li>
+                      <li><a class="dropdown-item" href="https://nextjs.org/"><i class="bi bi-server me-2"></i>Next.js</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="instalacion.html"><i class="bi bi-download me-1"></i>Instalación</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a>
+                  </li>
+                </ul>
+                <form class="d-flex gap-2">
+                  <input class="form-control search-input" type="search" placeholder="🔍 Buscar en React...">
+                  <button class="btn btn-info btn-sm px-3" type="submit">Buscar</button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <!-- REDES SOCIALES -->
+        <div class="col-md-2 my-auto text-center" id="botones">
+          <div class="social-links">
+            <a href="https://twitter.com" class="social-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://facebook.com" class="social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://github.com/facebook/react" class="social-btn" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://instagram.com" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div class="version-badge mt-2">
+            <span><i class="bi bi-tag-fill me-1"></i>React v19</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO INTERNO -->
+  <section class="inner-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+          <li class="breadcrumb-item active">Historia de React</li>
+        </ol>
+      </nav>
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-badge mb-3">
+            <span class="badge-dot"></span> Desde 2011 hasta hoy
+          </div>
+          <h1 class="hero-title">
+            La <span class="hero-highlight">Historia</span> de<br>
+            <span class="react-glow">React JS</span>
+          </h1>
+          <p class="hero-desc">
+            Descubre cómo una biblioteca interna de <strong>Facebook/Meta</strong> se convirtió
+            en el estándar global para el desarrollo de interfaces de usuario modernas.
+          </p>
+        </div>
+        <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+          <div style="position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(97,218,251,0.15),transparent 70%);"></div>
+            <i class="bi bi-clock-history" style="font-size:5rem;color:var(--react-blue);filter:drop-shadow(0 0 20px rgba(97,218,251,0.5));"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH PILLS -->
+  <div class="tech-strip">
+    <div class="container">
+      <div class="tech-pills">
+        <span class="tech-pill"><i class="bi bi-building me-1"></i>Facebook / Meta</span>
+        <span class="tech-pill"><i class="bi bi-person me-1"></i>Jordan Walke</span>
+        <span class="tech-pill"><i class="bi bi-calendar me-1"></i>2011 – 2026</span>
+        <span class="tech-pill"><i class="bi bi-code-slash me-1"></i>Open Source</span>
+        <span class="tech-pill"><i class="bi bi-globe me-1"></i>MIT License</span>
+        <span class="tech-pill"><i class="bi bi-people me-1"></i>+1500 Contribuidores</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container my-5">
+    <div class="row">
+
+      <!-- COLUMNA PRINCIPAL -->
+      <div class="col-lg-8">
+
+        <!-- INTRODUCCIÓN -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-info-circle me-2"></i>¿Cómo nació React?</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="main-card mb-5 reveal">
+          <div class="main-card-img-wrap">
+            <img src="imagenes/react_conf-1449907078500.jpg"
+                 class="main-card-img" alt="Historia React JS" style="height:220px;">
+          </div>
+          <div class="main-card-body">
+            <p class="main-card-text">
+              React nació en el seno de <strong>Facebook</strong> alrededor de 2011, cuando el ingeniero
+              <strong>Jordan Walke</strong> estaba buscando una solución más eficiente para construir
+              el feed de noticias de la red social. En ese momento, las aplicaciones web de gran escala
+              sufrían problemas de rendimiento al actualizar el DOM directamente.
+            </p>
+            <p class="main-card-text">
+              Walke creó un prototipo llamado <em>"FaxJS"</em>, inspirado en <strong>XHP</strong>,
+              un componente de PHP usado internamente en Facebook. Este prototipo evolucionó y en
+              <strong>2013</strong> fue presentado públicamente en la JSConf US, marcando el inicio
+              de una revolución en el desarrollo frontend.
+            </p>
+
+            <div class="react-quote">
+              <p>"Queríamos poder describir nuestras UIs de forma declarativa y dejar que React se
+              encargara de las actualizaciones del DOM de manera eficiente."</p>
+              <cite>— Jordan Walke, creador de React</cite>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREADORES -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-people me-2"></i>Figuras Clave</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="row g-3 mb-5">
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-person-fill"></i></div>
+              <div class="founder-name">Jordan Walke</div>
+              <div class="founder-role">Creador original de React (Meta)</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-person-fill"></i></div>
+              <div class="founder-name">Dan Abramov</div>
+              <div class="founder-role">Co-creador de Redux y React Hooks</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-person-fill"></i></div>
+              <div class="founder-name">Andrew Clark</div>
+              <div class="founder-role">Co-creador de React Fiber</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-person-fill"></i></div>
+              <div class="founder-name">Sebastian Markbåge</div>
+              <div class="founder-role">Arquitectura de React y Hooks API</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-building"></i></div>
+              <div class="founder-name">Meta (Facebook)</div>
+              <div class="founder-role">Organización principal de desarrollo</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-6 reveal">
+            <div class="founder-card">
+              <div class="founder-avatar"><i class="bi bi-people-fill"></i></div>
+              <div class="founder-name">Comunidad OSS</div>
+              <div class="founder-role">+1500 contribuidores globales</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="section-header mb-5">
+          <h2 class="section-title"><i class="bi bi-diagram-2 me-2"></i>Línea del Tiempo</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="timeline mb-5">
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2011</span>
+              <div class="tl-title">Nace FaxJS en Facebook</div>
+              <p class="tl-text">Jordan Walke desarrolla el prototipo interno "FaxJS" para el feed
+              de noticias de Facebook, inspirado en XHP de PHP. Primer uso interno en producción.</p>
+            </div>
+          </div>
+
+          <div class="tl-item right reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2012</span>
+              <div class="tl-title">Instagram adopta React</div>
+              <p class="tl-text">Tras la adquisición de Instagram por Facebook, el equipo
+              integra React en la plataforma, demostrando su capacidad para escalar en producción real.</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">Mayo 2013</span>
+              <div class="tl-title">React se hace Open Source</div>
+              <p class="tl-text">Jordan Walke presenta React en la <strong>JSConf US 2013</strong>.
+              La recepción inicial fue mixta, pero el concepto del Virtual DOM capturó la atención
+              de la comunidad desarrolladora.</p>
+            </div>
+          </div>
+
+          <div class="tl-item right reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2014</span>
+              <div class="tl-title">Crecimiento del ecosistema</div>
+              <p class="tl-text">Surge <strong>React Router</strong> y las primeras herramientas
+              del ecosistema. La comunidad comienza a crecer exponencialmente y aparecen los primeros
+              tutoriales y cursos.</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2015</span>
+              <div class="tl-title">React Native y Redux</div>
+              <p class="tl-text">Facebook lanza <strong>React Native</strong> para desarrollo móvil.
+              Dan Abramov presenta <strong>Redux</strong> en React Europe, revolucionando el manejo
+              de estado en aplicaciones complejas.</p>
+            </div>
+          </div>
+
+          <div class="tl-item right reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2017</span>
+              <div class="tl-title">React 16 y Fiber</div>
+              <p class="tl-text">Lanzamiento de <strong>React 16</strong> con el nuevo motor
+              <em>React Fiber</em>, una reescritura completa del motor de renderizado que mejora
+              dramáticamente el rendimiento y la experiencia de usuario.</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2019</span>
+              <div class="tl-title">React Hooks (v16.8)</div>
+              <p class="tl-text">Introducción de los <strong>Hooks</strong> (<code style="color:var(--react-blue)">useState</code>,
+              <code style="color:var(--react-blue)">useEffect</code>, etc.), que permiten usar estado y
+              otras características de React sin escribir clases. Un cambio de paradigma histórico.</p>
+            </div>
+          </div>
+
+          <div class="tl-item right reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2022</span>
+              <div class="tl-title">React 18 y Concurrent Mode</div>
+              <p class="tl-text">Lanzamiento de <strong>React 18</strong> con <em>Concurrent Mode</em>,
+              <code style="color:var(--react-blue)">useTransition</code>,
+              <code style="color:var(--react-blue)">useDeferredValue</code> y mejoras automáticas
+              de batching para mejor rendimiento.</p>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-year">2024</span>
+              <div class="tl-title">React 19 — La era moderna</div>
+              <p class="tl-text">Lanzamiento de <strong>React 19</strong> con <em>Server Components</em>
+              estables, nuevas Actions API, el hook <code style="color:var(--react-blue)">use()</code>,
+              y mejoras masivas en el compilador. Meta consolida React como el estándar de la industria.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TABLA DE VERSIONES -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-table me-2"></i>Versiones Principales</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="sidebar-widget mb-5 reveal" style="padding:0;overflow:hidden;">
+          <div style="overflow-x:auto;padding:8px;">
+            <table class="version-table">
+              <thead>
+                <tr>
+                  <th>Versión</th>
+                  <th>Año</th>
+                  <th>Novedad Principal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="v-badge">0.3</span></td><td>2013</td><td>Primera versión pública open source</td></tr>
+                <tr><td><span class="v-badge">0.14</span></td><td>2015</td><td>Separación de react y react-dom</td></tr>
+                <tr><td><span class="v-badge">15.0</span></td><td>2016</td><td>Mejoras de rendimiento y SVG</td></tr>
+                <tr><td><span class="v-badge">16.0</span></td><td>2017</td><td>React Fiber — nuevo motor de renderizado</td></tr>
+                <tr><td><span class="v-badge">16.3</span></td><td>2018</td><td>Context API renovada, createRef</td></tr>
+                <tr><td><span class="v-badge">16.8</span></td><td>2019</td><td>Hooks (useState, useEffect, etc.)</td></tr>
+                <tr><td><span class="v-badge">17.0</span></td><td>2020</td><td>Sin nuevas features — mejoras de adopción gradual</td></tr>
+                <tr><td><span class="v-badge">18.0</span></td><td>2022</td><td>Concurrent Mode, Suspense, automatic batching</td></tr>
+                <tr><td><span class="v-badge latest">19.0</span></td><td>2024</td><td>Server Components estables, Actions, hook use()</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="col-lg-4">
+
+        <!-- MENU INFORMACION -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-list-ul me-2"></i>Información</h4>
+          <div class="list-group sidebar-list">
+            <a href="index.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-house me-2"></i>Inicio
+            </a>
+            <a href="historia.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-clock-history me-2"></i>Historia de React
+            </a>
+            <a href="instalacion.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-download me-2"></i>Instalación de React
+            </a>
+            <a href="componentes.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-boxes me-2"></i>Componentes y Hooks
+            </a>
+            <a href="contacto.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-diagram-3 me-2"></i>Contactos
+
+          </div>
+        </div>
+
+        <!-- DATOS RÁPIDOS -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-lightning me-2"></i>Datos Rápidos</h4>
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="fact-card">
+                <span class="fact-icon"><i class="bi bi-calendar3"></i></span>
+                <div class="fact-num">2013</div>
+                <div class="fact-label">Año de lanzamiento</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="fact-card">
+                <span class="fact-icon"><i class="bi bi-star-fill"></i></span>
+                <div class="fact-num">220K+</div>
+                <div class="fact-label">GitHub Stars</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="fact-card">
+                <span class="fact-icon"><i class="bi bi-people-fill"></i></span>
+                <div class="fact-num">1500+</div>
+                <div class="fact-label">Contribuidores</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="fact-card">
+                <span class="fact-icon"><i class="bi bi-box-seam"></i></span>
+                <div class="fact-num">v19</div>
+                <div class="fact-label">Versión actual</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-play-circle me-2"></i>Historia en Video</h4>
+          <div class="video-wrap">
+            <iframe width="100%" height="200"
+                    src="https://www.youtube.com/embed/Wm_xI7KntDs"
+                    title="Historia de React JS"
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-caption">La historia completa de React JS explicada</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-bar-chart me-2"></i>React en Números</h4>
+          <div class="stats-widget">
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Popularidad</span><span>97%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:97%"></div></div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Rendimiento</span><span>92%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:92%"></div></div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Adopción empresarial</span><span>95%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:95%"></div></div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Ecosistema</span><span>99%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:99%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA SIGUIENTE PÁGINA -->
+        <div class="sidebar-widget reveal" style="background:linear-gradient(135deg,rgba(97,218,251,0.1),rgba(97,218,251,0.03));border-color:rgba(97,218,251,0.25);">
+          <h4 class="sidebar-widget-title"><i class="bi bi-arrow-right-circle me-2"></i>Siguiente Paso</h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-bottom:14px;">
+            Ahora que conoces la historia, ¡aprende a instalar React en tu proyecto!
+          </p>
+          <a href="instalacion.html" class="btn btn-info w-100">
+            <i class="bi bi-download me-2"></i>Ver Instalación
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row py-4">
+        <section class="col-md-4 col-12 mb-4">
+          <div class="footer-logo mb-3">
+            <svg width="30" height="30" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB">
+                <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/>
+                <circle cx="420.9" cy="296.5" r="45.7"/>
+              </g>
+            </svg>
+            <span class="ms-2 fw-bold" style="color:var(--react-blue);font-size:1.2rem">React JS</span>
+          </div>
+          <p class="footer-desc">React es una biblioteca JavaScript de código abierto desarrollada por
+            <strong>Meta</strong>, diseñada para construir interfaces de usuario rápidas, dinámicas
+            y escalables mediante componentes reutilizables.</p>
+          <cite class="footer-cite"><i class="bi bi-book me-1"></i>Fuente: Documentación Oficial de React</cite>
+          <div class="footer-social mt-3">
+            <a href="https://x.com/?lang=es" class="social-btn-sm"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://github.com/?locale=es-419" class="social-btn-sm"><i class="bi bi-github"></i></a>
+            <a href="https://www.youtube.com/" class="social-btn-sm"><i class="bi bi-youtube"></i></a>
+            <a href="https://discord.com/" class="social-btn-sm"><i class="bi bi-discord"></i></a>
+          </div>
+        </section>
+
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Navegación</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+            <li><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+            <li><a href="instalacion.html"><i class="bi bi-chevron-right me-1"></i>Instalación</a></li>
+            <li><a href="componentes.html"><i class="bi bi-chevron-right me-1"></i>Componentes</a></li>
+            <li><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contactos</a></li>
+          </ul>
+        </section>
+
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Recursos</h5>
+          <ul class="footer-links">
+            <li><i class="bi bi-chevron-right me-1"></i>React Docs</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Next.js</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Redux</li>
+            <li><i class="bi bi-chevron-right me-1"></i>React Router</li>
+            <li><i class="bi bi-chevron-right me-1"></i>GitHub</li>
+          </ul>
+        </section>
+
+        <section class="col-md-4 col-12 mb-4">
+          <h5 class="footer-col-title"><i class="bi bi-geo-alt me-1"></i>Ubicación</h5>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3516.717751326489!2d-68.13659284373955!3d-16.498241476302233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2076af1ebd27%3A0x27a95c97aefd8f4a!2sUniversidad%20Boliviana%20De%20Inform%C3%A1tica%20Sub%20Sede%20La%20Paz!5e1!3m2!1ses!2sus!4v1773839171794!5m2!1ses!2sus"
+              width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="footer-address mt-2">
+            <i class="bi bi-building me-1"></i>Universidad Boliviana de Informática · La Paz, Bolivia
+          </p>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <p class="footer-copy">
+              &copy; 2026 Desarrollado por <strong>Juan Pablo Mamani Espejo</strong> |
+              Universidad Boliviana de Informática | Ingeniería de Sistemas | Gestión 2026
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <span class="footer-tech">
+              Hecho con <i class="bi bi-heart-fill text-danger mx-1"></i> y
+              <span style="color:var(--react-blue)">React JS</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // LOADER
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.style.display = 'none', 500);
+      }, 1200);
+    });
+
+    // PARTICLES
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const bg = document.getElementById('particles-bg');
+    bg.appendChild(canvas);
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0.25';
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    const particles = Array.from({length: 55}, () => ({
+      x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.5, dx: (Math.random() - 0.5) * 0.4, dy: (Math.random() - 0.5) * 0.4,
+    }));
+    function animParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#61DAFB'; ctx.fill();
+      });
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  </body>
+</html>

@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Instalación de React JS - Desarrollo de Interfaces Modernas</title>
+    <meta name="description" content="Aprende cómo instalar React JS paso a paso, desde Node.js hasta crear tu primera aplicación con Vite o Create React App.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="mobil.css">
+    <style>
+      /* ===== HERO INTERNO ===== */
+      .inner-hero {
+        background: linear-gradient(135deg, #1a1d23 0%, var(--react-gray) 50%, #1a1d23 100%);
+        border-bottom: 1px solid rgba(97,218,251,0.12);
+        padding: 52px 0 44px;
+        position: relative;
+        overflow: hidden;
+      }
+      .inner-hero::before {
+        content: '';
+        position: absolute;
+        top: -60px; right: -60px;
+        width: 340px; height: 340px;
+        background: radial-gradient(circle, rgba(97,218,251,0.07) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .breadcrumb-item a { color: var(--react-blue); text-decoration: none; font-size: 0.83rem; }
+      .breadcrumb-item.active { color: var(--text-muted); font-size: 0.83rem; }
+      .breadcrumb-item + .breadcrumb-item::before { color: var(--text-muted); }
+
+      /* ===== STEP CARDS ===== */
+      .step-wrap { display: flex; flex-direction: column; gap: 28px; }
+
+      .step-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.12);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+      .step-card:hover {
+        border-color: rgba(97,218,251,0.35);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+        transform: translateY(-3px);
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px 16px;
+        border-bottom: 1px solid rgba(97,218,251,0.08);
+      }
+      .step-num {
+        width: 42px; height: 42px;
+        background: var(--react-blue);
+        color: var(--react-dark);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        flex-shrink: 0;
+        box-shadow: 0 0 16px rgba(97,218,251,0.4);
+      }
+      .step-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.1rem;
+        color: var(--react-blue);
+        margin: 0;
+      }
+      .step-subtitle {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin: 0;
+      }
+      .step-body { padding: 20px 24px; }
+      .step-desc {
+        color: rgba(255,255,255,0.72);
+        font-size: 0.88rem;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      /* ===== CODE BLOCKS ===== */
+      .code-block {
+        background: #0d1117;
+        border: 1px solid rgba(97,218,251,0.15);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .code-header {
+        background: #161b22;
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-bottom: 1px solid rgba(97,218,251,0.1);
+      }
+      .code-dot { width: 11px; height: 11px; border-radius: 50%; }
+      .code-dot.red    { background: #ff5f56; }
+      .code-dot.yellow { background: #ffbd2e; }
+      .code-dot.green  { background: #27c93f; }
+      .code-filename {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        font-family: 'Space Mono', monospace;
+        margin-left: 8px;
+        flex: 1;
+      }
+      .copy-btn {
+        background: rgba(97,218,251,0.1);
+        border: 1px solid rgba(97,218,251,0.2);
+        color: var(--react-blue);
+        font-size: 0.72rem;
+        padding: 2px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: 'Montserrat', sans-serif;
+      }
+      .copy-btn:hover { background: var(--react-blue); color: var(--react-dark); }
+      .code-body {
+        padding: 16px 20px;
+        margin: 0;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.82rem;
+        line-height: 1.8;
+        overflow-x: auto;
+        color: #abb2bf;
+      }
+      .code-body code { font-family: inherit; }
+
+      /* syntax colors */
+      .c-kw  { color: #c678dd; }
+      .c-fn  { color: #61afef; }
+      .c-str { color: #98c379; }
+      .c-br  { color: #e06c75; }
+      .c-tag { color: var(--react-blue); }
+      .c-num { color: #d19a66; }
+      .c-cm  { color: #5c6370; font-style: italic; }
+      .c-cmd { color: #27c93f; }
+
+      /* ===== METHOD TABS ===== */
+      .method-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+      .method-tab {
+        background: rgba(97,218,251,0.06);
+        border: 1px solid rgba(97,218,251,0.18);
+        color: rgba(255,255,255,0.7);
+        padding: 7px 18px;
+        border-radius: 8px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: 'Montserrat', sans-serif;
+      }
+      .method-tab.active, .method-tab:hover {
+        background: var(--react-blue);
+        color: var(--react-dark);
+        border-color: var(--react-blue);
+      }
+      .method-content { display: none; }
+      .method-content.active { display: block; }
+
+      /* ===== REQUIREMENT CARDS ===== */
+      .req-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.12);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        transition: var(--transition);
+      }
+      .req-card:hover {
+        border-color: rgba(97,218,251,0.3);
+        transform: translateY(-3px);
+      }
+      .req-icon {
+        width: 44px; height: 44px;
+        background: rgba(97,218,251,0.1);
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem;
+        color: var(--react-blue);
+        flex-shrink: 0;
+      }
+      .req-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.95rem;
+        color: var(--react-blue);
+        margin-bottom: 3px;
+      }
+      .req-text {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.65);
+        margin: 0;
+      }
+      .req-badge {
+        display: inline-block;
+        background: rgba(39,201,63,0.15);
+        border: 1px solid rgba(39,201,63,0.3);
+        color: #27c93f;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 1px 8px;
+        border-radius: 20px;
+        margin-top: 5px;
+      }
+
+      /* ===== TOOL CARDS ===== */
+      .tool-card {
+        background: var(--react-gray);
+        border: 1px solid rgba(97,218,251,0.12);
+        border-radius: 14px;
+        padding: 22px 20px;
+        text-align: center;
+        transition: var(--transition);
+        height: 100%;
+      }
+      .tool-card:hover {
+        border-color: rgba(97,218,251,0.35);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+      }
+      .tool-icon {
+        font-size: 2.2rem;
+        color: var(--react-blue);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .tool-name {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1rem;
+        color: var(--react-blue);
+        margin-bottom: 6px;
+      }
+      .tool-desc {
+        font-size: 0.78rem;
+        color: rgba(255,255,255,0.62);
+        line-height: 1.5;
+        margin: 0;
+      }
+      .tool-badge {
+        display: inline-block;
+        background: var(--react-blue);
+        color: var(--react-dark);
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 2px 10px;
+        border-radius: 20px;
+        margin-top: 10px;
+      }
+
+      /* ===== ALERT INFO ===== */
+      .info-alert {
+        background: rgba(97,218,251,0.07);
+        border: 1px solid rgba(97,218,251,0.22);
+        border-left: 4px solid var(--react-blue);
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .info-alert i { color: var(--react-blue); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+      .info-alert p { color: rgba(255,255,255,0.78); font-size: 0.84rem; line-height: 1.6; margin: 0; }
+      .warn-alert {
+        background: rgba(255,189,46,0.07);
+        border: 1px solid rgba(255,189,46,0.22);
+        border-left: 4px solid #ffbd2e;
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+      .warn-alert i { color: #ffbd2e; font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+      .warn-alert p { color: rgba(255,255,255,0.78); font-size: 0.84rem; line-height: 1.6; margin: 0; }
+
+      /* ===== STRUCTURE TREE ===== */
+      .file-tree {
+        background: #0d1117;
+        border: 1px solid rgba(97,218,251,0.15);
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.82rem;
+        line-height: 2;
+        color: #abb2bf;
+      }
+      .ft-folder { color: var(--react-blue); }
+      .ft-file   { color: #98c379; }
+      .ft-react  { color: #61afef; }
+      .ft-config { color: #d19a66; }
+      .ft-indent { padding-left: 20px; display: block; }
+      .ft-indent2{ padding-left: 40px; display: block; }
+    </style>
+  </head>
+  <body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-atom">
+      <div class="nucleus"></div>
+      <div class="orbit orbit-1"><div class="electron"></div></div>
+      <div class="orbit orbit-2"><div class="electron"></div></div>
+      <div class="orbit orbit-3"><div class="electron"></div></div>
+    </div>
+    <p class="loader-text">Cargando React JS...</p>
+  </div>
+
+  <!-- PARTICLES BACKGROUND -->
+  <div id="particles-bg"></div>
+
+  <!-- BANNER SUPERIOR -->
+  
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="row align-items-center py-3">
+
+        <div class="col-md-3 text-center mb-2 mb-md-0" id="logo">
+          <a href="index.html" class="logo-link">
+            <svg class="react-logo-svg" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB">
+                <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/>
+                <circle cx="420.9" cy="296.5" r="45.7"/>
+              </g>
+            </svg>
+            <span class="logo-text">React<span class="logo-dot">JS</span></span>
+          </a>
+          <div class="logo-tagline">by Meta · Open Source</div>
+        </div>
+
+        <div class="col-md-7 my-auto" id="menu">
+          <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+              <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="componentes.html" role="button" data-bs-toggle="dropdown">
+                      <i class="bi bi-grid me-1"></i>Aplicaciones
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="https://www.uxpin.com/studio/blog/reactjs-websites-examples/"><i class="bi bi-browser-chrome me-2"></i>Sistemas Web</a></li>
+                      <li><a class="dropdown-item" href="https://es.legacy.reactjs.org/community/examples.html"><i class="bi bi-phone me-2"></i>Web Apps</a></li>
+                      <li><hr class="dropdown-divider border-secondary"></li>
+                      <li><a class="dropdown-item" href="https://nextjs.org/"><i class="bi bi-server me-2"></i>Next.js</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+                  <li class="nav-item"><a class="nav-link active" href="instalacion.html"><i class="bi bi-download me-1"></i>Instalación</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a></li>
+                </ul>
+                <form class="d-flex gap-2">
+                  <input class="form-control search-input" type="search" placeholder="🔍 Buscar en React...">
+                  <button class="btn btn-info btn-sm px-3" type="submit">Buscar</button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="col-md-2 my-auto text-center" id="botones">
+          <div class="social-links">
+            <a href="https://twitter.com" class="social-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://facebook.com" class="social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://github.com/facebook/react" class="social-btn" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://instagram.com" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div class="version-badge mt-2">
+            <span><i class="bi bi-tag-fill me-1"></i>React v19</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO INTERNO -->
+  <section class="inner-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+          <li class="breadcrumb-item active">Instalación de React</li>
+        </ol>
+      </nav>
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-badge mb-3">
+            <span class="badge-dot"></span> Guía paso a paso · React 19
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-highlight">Instala</span> React JS<br>
+            en <span class="react-glow">minutos</span>
+          </h1>
+          <p class="hero-desc">
+            Aprende a configurar tu entorno de desarrollo y crear tu primera aplicación
+            React usando <strong>Vite</strong> (recomendado) o <strong>Create React App</strong>.
+          </p>
+        </div>
+        <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+          <div style="position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(97,218,251,0.15),transparent 70%);"></div>
+            <i class="bi bi-download" style="font-size:5rem;color:var(--react-blue);filter:drop-shadow(0 0 20px rgba(97,218,251,0.5));"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH PILLS -->
+  <div class="tech-strip">
+    <div class="container">
+      <div class="tech-pills">
+        <span class="tech-pill"><i class="bi bi-node-plus me-1"></i>Node.js 18+</span>
+        <span class="tech-pill"><i class="bi bi-terminal me-1"></i>npm / yarn / pnpm</span>
+        <span class="tech-pill"><i class="bi bi-lightning me-1"></i>Vite</span>
+        <span class="tech-pill"><i class="bi bi-gear me-1"></i>Create React App</span>
+        <span class="tech-pill"><i class="bi bi-code-slash me-1"></i>VS Code</span>
+        <span class="tech-pill"><i class="bi bi-server me-1"></i>Next.js</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container my-5">
+    <div class="row">
+
+      <!-- COLUMNA PRINCIPAL -->
+      <div class="col-lg-8">
+
+        <!-- REQUISITOS PREVIOS -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-check2-circle me-2"></i>Requisitos Previos</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="row g-3 mb-5">
+          <div class="col-md-6 reveal">
+            <div class="req-card">
+              <div class="req-icon"><i class="bi bi-node-plus"></i></div>
+              <div>
+                <div class="req-title">Node.js</div>
+                <p class="req-text">Entorno de ejecución JavaScript necesario para usar npm y ejecutar herramientas de build.</p>
+                <span class="req-badge">v18.0 o superior</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="req-card">
+              <div class="req-icon"><i class="bi bi-box-seam"></i></div>
+              <div>
+                <div class="req-title">npm / yarn / pnpm</div>
+                <p class="req-text">Gestor de paquetes incluido con Node.js. Se usa para instalar React y sus dependencias.</p>
+                <span class="req-badge">npm 9+ recomendado</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="req-card">
+              <div class="req-icon"><i class="bi bi-code-slash"></i></div>
+              <div>
+                <div class="req-title">Editor de código</div>
+                <p class="req-text">VS Code es el editor más popular con extensiones para React, JSX y autocompletado.</p>
+                <span class="req-badge">VS Code recomendado</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="req-card">
+              <div class="req-icon"><i class="bi bi-terminal"></i></div>
+              <div>
+                <div class="req-title">Terminal / Consola</div>
+                <p class="req-text">Necesitarás una terminal para ejecutar los comandos de instalación y desarrollo.</p>
+                <span class="req-badge">Cualquier terminal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFICAR NODE -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-terminal me-2"></i>Pasos de Instalación</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="step-wrap mb-5">
+
+          <!-- PASO 1 -->
+          <div class="step-card reveal">
+            <div class="step-header">
+              <div class="step-num">1</div>
+              <div class="step-title-wrap">
+                <p class="step-title">Instalar Node.js</p>
+                <p class="step-subtitle">Descarga e instala Node.js desde el sitio oficial</p>
+              </div>
+            </div>
+            <div class="step-body">
+              <p class="step-desc">
+                Visita <strong style="color:var(--react-blue)">nodejs.org</strong> y descarga la versión
+                LTS (Long Term Support). Una vez instalado, verifica la instalación ejecutando estos comandos:
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-dot red"></span>
+                  <span class="code-dot yellow"></span>
+                  <span class="code-dot green"></span>
+                  <span class="code-filename">terminal</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre class="code-body"><code><span class="c-cm"># Verificar versión de Node.js</span>
+<span class="c-cmd">node</span> --version
+<span class="c-cm"># Resultado esperado: v18.x.x o superior</span>
+
+<span class="c-cm"># Verificar versión de npm</span>
+<span class="c-cmd">npm</span> --version
+<span class="c-cm"># Resultado esperado: 9.x.x o superior</span></code></pre>
+              </div>
+              <div class="info-alert">
+                <i class="bi bi-info-circle-fill"></i>
+                <p>Si el comando no se reconoce, reinicia tu terminal o reinicia el sistema después de instalar Node.js.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2 -->
+          <div class="step-card reveal">
+            <div class="step-header">
+              <div class="step-num">2</div>
+              <div class="step-title-wrap">
+                <p class="step-title">Crear un Proyecto React</p>
+                <p class="step-subtitle">Elige tu método preferido: Vite (recomendado) o Create React App</p>
+              </div>
+            </div>
+            <div class="step-body">
+              <div class="method-tabs">
+                <button class="method-tab active" onclick="switchTab(this,'vite')"><i class="bi bi-lightning me-1"></i>Vite (Recomendado)</button>
+                <button class="method-tab" onclick="switchTab(this,'cra')"><i class="bi bi-gear me-1"></i>Create React App</button>
+                <button class="method-tab" onclick="switchTab(this,'next')"><i class="bi bi-server me-1"></i>Next.js</button>
+              </div>
+
+              <!-- VITE -->
+              <div class="method-content active" id="tab-vite">
+                <p class="step-desc">
+                  <strong>Vite</strong> es la herramienta más moderna y rápida para crear proyectos React.
+                  Ofrece un servidor de desarrollo ultrarrápido con Hot Module Replacement (HMR).
+                </p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-filename">terminal — Vite</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  </div>
+                  <pre class="code-body"><code><span class="c-cm"># Crear proyecto con Vite</span>
+<span class="c-cmd">npm</span> create vite@latest mi-app-react -- --template react
+
+<span class="c-cm"># Entrar al directorio</span>
+<span class="c-cmd">cd</span> mi-app-react
+
+<span class="c-cm"># Instalar dependencias</span>
+<span class="c-cmd">npm</span> install
+
+<span class="c-cm"># Iniciar servidor de desarrollo</span>
+<span class="c-cmd">npm</span> run dev</code></pre>
+                </div>
+              </div>
+
+              <!-- CRA -->
+              <div class="method-content" id="tab-cra">
+                <p class="step-desc">
+                  <strong>Create React App</strong> es la herramienta oficial de React para proyectos nuevos.
+                  Viene configurada con Webpack y Babel listos para usar.
+                </p>
+                <div class="warn-alert">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                  <p>Create React App es más lento que Vite. Para proyectos nuevos se recomienda usar Vite o Next.js.</p>
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-filename">terminal — CRA</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  </div>
+                  <pre class="code-body"><code><span class="c-cm"># Crear proyecto con Create React App</span>
+<span class="c-cmd">npx</span> create-react-app mi-app-react
+
+<span class="c-cm"># Entrar al directorio</span>
+<span class="c-cmd">cd</span> mi-app-react
+
+<span class="c-cm"># Iniciar servidor de desarrollo</span>
+<span class="c-cmd">npm</span> start</code></pre>
+                </div>
+              </div>
+
+              <!-- NEXT -->
+              <div class="method-content" id="tab-next">
+                <p class="step-desc">
+                  <strong>Next.js</strong> es un framework full-stack basado en React con renderizado
+                  del lado del servidor (SSR), generación estática (SSG) y mucho más.
+                </p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-filename">terminal — Next.js</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  </div>
+                  <pre class="code-body"><code><span class="c-cm"># Crear proyecto con Next.js</span>
+<span class="c-cmd">npx</span> create-next-app@latest mi-app-next
+
+<span class="c-cm"># Entrar al directorio</span>
+<span class="c-cmd">cd</span> mi-app-next
+
+<span class="c-cm"># Iniciar servidor de desarrollo</span>
+<span class="c-cmd">npm</span> run dev</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3 -->
+          <div class="step-card reveal">
+            <div class="step-header">
+              <div class="step-num">3</div>
+              <div class="step-title-wrap">
+                <p class="step-title">Estructura del Proyecto</p>
+                <p class="step-subtitle">Archivos y carpetas generados automáticamente</p>
+              </div>
+            </div>
+            <div class="step-body">
+              <p class="step-desc">
+                Al crear el proyecto con Vite, se genera la siguiente estructura de carpetas y archivos:
+              </p>
+              <div class="file-tree">
+                <span><span class="ft-folder">📁 mi-app-react/</span></span>
+                <span class="ft-indent"><span class="ft-folder">📁 node_modules/</span></span>
+                <span class="ft-indent"><span class="ft-folder">📁 public/</span></span>
+                <span class="ft-indent2"><span class="ft-file">📄 vite.svg</span></span>
+                <span class="ft-indent"><span class="ft-folder">📁 src/</span></span>
+                <span class="ft-indent2"><span class="ft-folder">📁 assets/</span></span>
+                <span class="ft-indent2"><span class="ft-react">⚛️  App.jsx</span></span>
+                <span class="ft-indent2"><span class="ft-react">⚛️  main.jsx</span></span>
+                <span class="ft-indent2"><span class="ft-file">🎨 App.css</span></span>
+                <span class="ft-indent2"><span class="ft-file">🎨 index.css</span></span>
+                <span class="ft-indent"><span class="ft-config">⚙️  index.html</span></span>
+                <span class="ft-indent"><span class="ft-config">⚙️  vite.config.js</span></span>
+                <span class="ft-indent"><span class="ft-config">📦 package.json</span></span>
+                <span class="ft-indent"><span class="ft-file">📄 .gitignore</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 4 -->
+          <div class="step-card reveal">
+            <div class="step-header">
+              <div class="step-num">4</div>
+              <div class="step-title-wrap">
+                <p class="step-title">Tu Primer Componente React</p>
+                <p class="step-subtitle">Edita App.jsx para crear tu primera UI</p>
+              </div>
+            </div>
+            <div class="step-body">
+              <p class="step-desc">
+                Abre el archivo <code style="color:var(--react-blue)">src/App.jsx</code> y reemplaza
+                el contenido con este componente básico usando el hook <code style="color:var(--react-blue)">useState</code>:
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">src/App.jsx</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre class="code-body"><code><span class="c-kw">import</span> { <span class="c-fn">useState</span> } <span class="c-kw">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-kw">function</span> <span class="c-fn">App</span>() {
+  <span class="c-kw">const</span> [<span class="c-br">contador</span>, <span class="c-fn">setContador</span>] = <span class="c-fn">useState</span>(<span class="c-num">0</span>);
+
+  <span class="c-kw">return</span> (
+    <span class="c-tag">&lt;div</span> className=<span class="c-str">"App"</span><span class="c-tag">&gt;</span>
+      <span class="c-tag">&lt;h1&gt;</span>¡Hola, React! 🚀<span class="c-tag">&lt;/h1&gt;</span>
+      <span class="c-tag">&lt;p&gt;</span>Contador: <span class="c-tag">{</span><span class="c-br">contador</span><span class="c-tag">}</span><span class="c-tag">&lt;/p&gt;</span>
+      <span class="c-tag">&lt;button</span> onClick={() =&gt; <span class="c-fn">setContador</span>(<span class="c-br">c</span> =&gt; <span class="c-br">c</span> + <span class="c-num">1</span>)}<span class="c-tag">&gt;</span>
+        Incrementar
+      <span class="c-tag">&lt;/button&gt;</span>
+      <span class="c-tag">&lt;button</span> onClick={() =&gt; <span class="c-fn">setContador</span>(<span class="c-num">0</span>)}<span class="c-tag">&gt;</span>
+        Resetear
+      <span class="c-tag">&lt;/button&gt;</span>
+    <span class="c-tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="c-kw">export default</span> <span class="c-fn">App</span>;</code></pre>
+              </div>
+              <div class="info-alert">
+                <i class="bi bi-lightbulb-fill"></i>
+                <p>Abre tu navegador en <strong style="color:var(--react-blue)">http://localhost:5173</strong> (Vite) o <strong style="color:var(--react-blue)">http://localhost:3000</strong> (CRA) para ver tu app en vivo.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 5 -->
+          <div class="step-card reveal">
+            <div class="step-header">
+              <div class="step-num">5</div>
+              <div class="step-title-wrap">
+                <p class="step-title">Comandos Útiles</p>
+                <p class="step-subtitle">Los comandos que usarás a diario en tu proyecto React</p>
+              </div>
+            </div>
+            <div class="step-body">
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                  <span class="code-filename">terminal — Comandos npm</span>
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre class="code-body"><code><span class="c-cm"># Iniciar servidor de desarrollo</span>
+<span class="c-cmd">npm</span> run dev
+
+<span class="c-cm"># Construir para producción</span>
+<span class="c-cmd">npm</span> run build
+
+<span class="c-cm"># Previsualizar build de producción</span>
+<span class="c-cmd">npm</span> run preview
+
+<span class="c-cm"># Instalar una dependencia</span>
+<span class="c-cmd">npm</span> install nombre-paquete
+
+<span class="c-cm"># Instalar dependencia de desarrollo</span>
+<span class="c-cmd">npm</span> install -D nombre-paquete
+
+<span class="c-cm"># Instalar React Router</span>
+<span class="c-cmd">npm</span> install react-router-dom
+
+<span class="c-cm"># Instalar Axios para peticiones HTTP</span>
+<span class="c-cmd">npm</span> install axios</code></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- HERRAMIENTAS RECOMENDADAS -->
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-tools me-2"></i>Herramientas Recomendadas</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3 reveal">
+            <div class="tool-card">
+              <span class="tool-icon"><i class="bi bi-code-slash"></i></span>
+              <div class="tool-name">VS Code</div>
+              <p class="tool-desc">Editor de código con soporte nativo para JSX y React</p>
+              <span class="tool-badge">Gratuito</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 reveal">
+            <div class="tool-card">
+              <span class="tool-icon"><i class="bi bi-plugin"></i></span>
+              <div class="tool-name">React DevTools</div>
+              <p class="tool-desc">Extensión de Chrome para depurar componentes React</p>
+              <span class="tool-badge">Gratuito</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 reveal">
+            <div class="tool-card">
+              <span class="tool-icon"><i class="bi bi-git"></i></span>
+              <div class="tool-name">Git</div>
+              <p class="tool-desc">Control de versiones esencial para cualquier proyecto</p>
+              <span class="tool-badge">Gratuito</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 reveal">
+            <div class="tool-card">
+              <span class="tool-icon"><i class="bi bi-brush"></i></span>
+              <div class="tool-name">Prettier</div>
+              <p class="tool-desc">Formateador de código para mantener consistencia en JSX</p>
+              <span class="tool-badge">Gratuito</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="col-lg-4">
+
+        <!-- MENU INFORMACION -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-list-ul me-2"></i>Información</h4>
+          <div class="list-group sidebar-list">
+            <a href="index.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-house me-2"></i>Inicio
+            </a>
+            <a href="historia.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-clock-history me-2"></i>Historia de React
+            </a>
+            <a href="instalacion.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-download me-2"></i>Instalación de React
+            </a>
+            <a href="componentes.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-boxes me-2"></i>Componentes y Hooks
+            </a>
+            <a href="contacto.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-diagram-3 me-2"></i>Contactos
+
+          </div>
+        </div>
+
+        <!-- RESUMEN RÁPIDO -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-lightning me-2"></i>Resumen Rápido</h4>
+          <div class="code-block" style="margin:0;">
+            <div class="code-header">
+              <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              <span class="code-filename">3 comandos</span>
+            </div>
+            <pre class="code-body" style="font-size:0.76rem;"><code><span class="c-cmd">npm</span> create vite@latest app
+<span class="c-cmd">cd</span> app &amp;&amp; <span class="c-cmd">npm</span> install
+<span class="c-cmd">npm</span> run dev</code></pre>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.78rem;margin-top:10px;text-align:center;">
+            ¡Tu app estará corriendo en segundos!
+          </p>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-play-circle me-2"></i>Video Tutorial</h4>
+          <div class="video-wrap">
+            <iframe width="100%" height="200"
+                    src="https://www.youtube.com/embed/SqcY0GlETPk"
+                    title="Instalar React JS"
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-caption">Instalación completa de React con Vite paso a paso</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="sidebar-widget mb-4 reveal">
+          <h4 class="sidebar-widget-title"><i class="bi bi-bar-chart me-2"></i>React en Números</h4>
+          <div class="stats-widget">
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Popularidad</span><span>97%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:97%"></div></div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Facilidad instalación</span><span>90%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:90%"></div></div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label"><span>Velocidad (Vite)</span><span>98%</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:98%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIGUIENTE -->
+        <div class="sidebar-widget reveal" style="background:linear-gradient(135deg,rgba(97,218,251,0.1),rgba(97,218,251,0.03));border-color:rgba(97,218,251,0.25);">
+          <h4 class="sidebar-widget-title"><i class="bi bi-arrow-right-circle me-2"></i>Siguiente Paso</h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-bottom:14px;">
+            ¡Ya tienes React instalado! Ahora aprende sobre Componentes y Hooks.
+          </p>
+          <a href="componentes.html" class="btn btn-info w-100">
+            <i class="bi bi-boxes me-2"></i>Ver Componentes y Hooks
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row py-4">
+        <section class="col-md-4 col-12 mb-4">
+          <div class="footer-logo mb-3">
+            <svg width="30" height="30" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB"><path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/><circle cx="420.9" cy="296.5" r="45.7"/></g>
+            </svg>
+            <span class="ms-2 fw-bold" style="color:var(--react-blue);font-size:1.2rem">React JS</span>
+          </div>
+          <p class="footer-desc">React es una biblioteca JavaScript de código abierto desarrollada por <strong>Meta</strong>, diseñada para construir interfaces de usuario rápidas, dinámicas y escalables.</p>
+          <cite class="footer-cite"><i class="bi bi-book me-1"></i>Fuente: Documentación Oficial de React</cite>
+          <div class="footer-social mt-3">
+            <a href="https://x.com/?lang=es" class="social-btn-sm"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://github.com/?locale=es-419" class="social-btn-sm"><i class="bi bi-github"></i></a>
+            <a href="https://www.youtube.com/" class="social-btn-sm"><i class="bi bi-youtube"></i></a>
+            <a href="https://discord.com/" class="social-btn-sm"><i class="bi bi-discord"></i></a>
+          </div>
+        </section>
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Navegación</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+            <li><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+            <li><a href="instalacion.html"><i class="bi bi-chevron-right me-1"></i>Instalación</a></li>
+            <li><a href="componentes.html"><i class="bi bi-chevron-right me-1"></i>Componentes</a></li>
+            <li><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contactos</a></li>
+          </ul>
+        </section>
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Recursos</h5>
+          <ul class="footer-links">
+            <li><i class="bi bi-chevron-right me-1"></i>React Docs</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Next.js</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Redux</li>
+            <li><i class="bi bi-chevron-right me-1"></i>React Router</li>
+            <li><i class="bi bi-chevron-right me-1"></i>GitHub</li>
+          </ul>
+        </section>
+        <section class="col-md-4 col-12 mb-4">
+          <h5 class="footer-col-title"><i class="bi bi-geo-alt me-1"></i>Ubicación</h5>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3516.717751326489!2d-68.13659284373955!3d-16.498241476302233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2076af1ebd27%3A0x27a95c97aefd8f4a!2sUniversidad%20Boliviana%20De%20Inform%C3%A1tica%20Sub%20Sede%20La%20Paz!5e1!3m2!1ses!2sus!4v1773839171794!5m2!1ses!2sus"
+              width="100%" height="180" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="footer-address mt-2"><i class="bi bi-building me-1"></i>Universidad Boliviana de Informática · La Paz, Bolivia</p>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <p class="footer-copy">&copy; 2026 Desarrollado por <strong>Juan Pablo Mamani Espejo</strong> | Universidad Boliviana de Informática | Ingeniería de Sistemas | Gestión 2026</p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <span class="footer-tech">Hecho con <i class="bi bi-heart-fill text-danger mx-1"></i> y <span style="color:var(--react-blue)">React JS</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // LOADER
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.style.display = 'none', 500);
+      }, 1200);
+    });
+
+    // PARTICLES
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const bg = document.getElementById('particles-bg');
+    bg.appendChild(canvas);
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0.25';
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    const particles = Array.from({length: 55}, () => ({
+      x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.5, dx: (Math.random() - 0.5) * 0.4, dy: (Math.random() - 0.5) * 0.4,
+    }));
+    function animParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#61DAFB'; ctx.fill();
+      });
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // TABS
+    function switchTab(btn, tabId) {
+      btn.closest('.step-body').querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+      btn.closest('.step-body').querySelectorAll('.method-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    // COPY CODE
+    function copyCode(btn) {
+      const code = btn.closest('.code-block').querySelector('.code-body').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => btn.textContent = 'Copiar', 2000);
+      });
+    }
+  </script>
+
+  </body>
+</html>

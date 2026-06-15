@@ -1,0 +1,62 @@
+/* ==========================
+  MOBIL.CSS — Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+  /* HEADER */
+  .site-header { position: relative; }
+
+  .logo-text { font-size: 1.2rem; }
+
+  .react-logo-svg { width: 38px; height: 27px; }
+
+  /* HERO */
+  .hero-title { font-size: 2rem; }
+
+  .hero-stats {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-num { font-size: 1.2rem; }
+
+  .hero-actions .btn { font-size: 0.85rem; padding: 8px 16px; }
+
+  /* TECH PILLS */
+  .tech-pills { gap: 6px; }
+  .tech-pill { font-size: 0.72rem; padding: 4px 10px; }
+
+  /* MAIN CARD */
+  .main-card-img { height: 200px; }
+
+  .main-card-title { font-size: 1.1rem; }
+
+  /* CODE BLOCK */
+  .code-body { font-size: 0.72rem; padding: 14px; }
+
+  /* FOOTER */
+  .footer-bottom .col-md-4 { text-align: left !important; margin-top: 6px; }
+
+  /* SIDEBAR */
+  .sidebar-widget { margin-bottom: 16px; }
+
+}
+
+@media (max-width: 576px) {
+
+  .top-banner { font-size: 0.72rem; }
+
+  .hero-section .container { padding-top: 20px; padding-bottom: 20px; }
+
+  .hero-desc { font-size: 0.88rem; }
+
+  .section-title { font-size: 1.2rem; }
+
+  .art-card-img { height: 160px; }
+
+  .social-links { gap: 4px; }
+  .social-btn { width: 30px; height: 30px; font-size: 0.8rem; }
+
+}

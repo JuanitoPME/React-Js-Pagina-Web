@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>React JS - Desarrollo de Interfaces Modernas</title>
+    <meta name="description" content="Aprende React JS, la biblioteca JavaScript más utilizada para crear interfaces modernas y dinámicas.">
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="mobil.css">
+
+  </head>
+  <body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-atom">
+      <div class="nucleus"></div>
+      <div class="orbit orbit-1"><div class="electron"></div></div>
+      <div class="orbit orbit-2"><div class="electron"></div></div>
+      <div class="orbit orbit-3"><div class="electron"></div></div>
+    </div>
+    <p class="loader-text">Cargando React JS...</p>
+  </div>
+
+  <!-- PARTICLES BACKGROUND -->
+  <div id="particles-bg"></div>
+
+  <!-- BANNER SUPERIOR -->
+  
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="row align-items-center py-3">
+
+        <!-- LOGO -->
+        <div class="col-md-3 text-center mb-2 mb-md-0" id="logo">
+          <a href="index.html" class="logo-link">
+            <!-- SVG Logo React oficial -->
+            <svg class="react-logo-svg" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB">
+                <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/>
+                <circle cx="420.9" cy="296.5" r="45.7"/>
+              </g>
+            </svg>
+            <span class="logo-text">React<span class="logo-dot">JS</span></span>
+          </a>
+          <div class="logo-tagline">by Meta · Open Source</div>
+        </div>
+
+        <!-- NAVBAR -->
+        <div class="col-md-7 my-auto" id="menu">
+          <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+              <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" href="index.html">
+                      <i class="bi bi-house-door me-1"></i>Inicio
+                    </a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="instalacion.html" role="button" data-bs-toggle="dropdown">
+                      <i class="bi bi-grid me-1"></i>Aplicaciones
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="https://www.uxpin.com/studio/blog/reactjs-websites-examples/"><i class="bi bi-browser-chrome me-2"></i>Sistemas Web</a></li>
+                      <li><a class="dropdown-item" href="https://es.legacy.reactjs.org/community/examples.html"><i class="bi bi-phone me-2"></i>Web Apps</a></li>
+                      <li><hr class="dropdown-divider border-secondary"></li>
+                      <li><a class="dropdown-item" href="https://nextjs.org/"><i class="bi bi-server me-2"></i>Next.js</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="historia.html"><i class="bi bi-clock-history me-1"></i>Historia</a></li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="instalacion.html"><i class="bi bi-download me-1"></i>Instalación</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="contacto.html"><i class="bi bi-envelope me-1"></i>Contacto</a>
+                  </li>
+                </ul>
+                <form class="d-flex gap-2">
+                  <input class="form-control search-input" type="search" placeholder="🔍 Buscar en React...">
+                  <button class="btn btn-info btn-sm px-3" type="submit">Buscar</button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <!-- REDES SOCIALES -->
+        <div class="col-md-2 my-auto text-center" id="botones">
+          <div class="social-links">
+            <a href="https://twitter.com" class="social-btn" title="Twitter/X">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="https://facebook.com" class="social-btn" title="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://github.com/facebook/react" class="social-btn" title="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="https://instagram.com" class="social-btn" title="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+          <div class="version-badge mt-2">
+            <span><i class="bi bi-tag-fill me-1"></i>React v19</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+   
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center py-5">
+        <div class="col-lg-7 hero-text">
+          <div class="hero-badge mb-3">
+            <span class="badge-dot"></span> Biblioteca JavaScript #1 del mundo
+          </div>
+          <h1 class="hero-title">
+            Construye UIs<br>
+            <span class="hero-highlight">increíbles</span> con<br>
+            <span class="react-glow">React JS</span>
+          </h1>
+          <p class="hero-desc">
+            La biblioteca JavaScript creada por <strong>Meta</strong> para construir interfaces
+            de usuario rápidas, dinámicas y escalables mediante componentes reutilizables.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">220K+</span>
+              <span class="stat-label">Stars GitHub</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">8M+</span>
+              <span class="stat-label">Proyectos activos</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num">v19</span>
+              <span class="stat-label">Última versión</span>
+            </div>
+          </div>
+          <div class="hero-actions mt-4">
+            <a href="instalacion.html" class="btn btn-info btn-lg px-4 me-2">
+              <i class="bi bi-play-circle me-2"></i>Empezar ahora
+            </a>
+            <a href="componentes.html" class="btn btn-outline-light btn-lg px-4">
+              <i class="bi bi-book me-2"></i>Documentación
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center hero-orbit-wrap d-none d-lg-flex justify-content-center">
+          <div class="big-atom">
+            <div class="big-nucleus"><i class="bi bi-lightning-charge-fill"></i></div>
+            <div class="big-orbit bo-1"><div class="big-electron"></div></div>
+            <div class="big-orbit bo-2"><div class="big-electron"></div></div>
+            <div class="big-orbit bo-3"><div class="big-electron"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH PILLS -->
+  <div class="tech-strip">
+    <div class="container">
+      <div class="tech-pills">
+        <span class="tech-pill"><i class="bi bi-boxes me-1"></i>Componentes</span>
+        <span class="tech-pill"><i class="bi bi-arrow-repeat me-1"></i>Hooks</span>
+        <span class="tech-pill"><i class="bi bi-diagram-3 me-1"></i>Virtual DOM</span>
+        <span class="tech-pill"><i class="bi bi-plugin me-1"></i>JSX</span>
+        <span class="tech-pill"><i class="bi bi-gear me-1"></i>Context API</span>
+        <span class="tech-pill"><i class="bi bi-cloud-arrow-up me-1"></i>Server Components</span>
+        <span class="tech-pill"><i class="bi bi-phone me-1"></i>React Native</span>
+        <span class="tech-pill"><i class="bi bi-speedometer2 me-1"></i>Next.js</span>
+      </div>
+    </div>
+  </div>
+
+<!-- ✅ AQUÍ VA EL CARRUSEL -->
+<div class="container my-4">
+  <div id="carouselReact" class="carousel slide carousel-react" data-bs-ride="true">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselReact" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselReact" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselReact" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner rounded-4 overflow-hidden">
+
+      <div class="carousel-item active">
+        <img src="imagenes/1.webp" class="d-block w-100 carousel-img" alt="React Interfaces">
+        <div class="carousel-caption d-none d-md-block carousel-caption-react">
+          <h5>Interfaces Modernas</h5>
+          <p>Construye UIs increíbles con React JS y componentes reutilizables.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="imagenes/aplicaciones.webp" class="d-block w-100 carousel-img" alt="Web Apps">
+        <div class="carousel-caption d-none d-md-block carousel-caption-react">
+          <h5>Aplicaciones Web</h5>
+          <p>React facilita el desarrollo de apps modernas y escalables.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="imagenes/react_conf-1449907078500.jpg" class="d-block w-100 carousel-img" alt="Ecosistema React">
+        <div class="carousel-caption d-none d-md-block carousel-caption-react">
+          <h5>Ecosistema Completo</h5>
+          <p>Next.js, Redux, React Router y mucho más.</p>
+        </div>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselReact" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselReact" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+  <!-- CONTENIDO CENTRO -->
+  <main class="container my-4">
+    <div class="row">
+
+      <!-- SECCIÓN ARTÍCULOS -->
+      <section class="col-12 col-md-8 px-2 py-2">
+
+        <div class="section-header mb-4">
+          <h2 class="section-title"><i class="bi bi-newspaper me-2"></i>Últimas Publicaciones</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Artículo Principal -->
+        <article class="main-card mb-4">
+          <div class="main-card-badge">DESTACADO</div>
+          <div class="main-card-img-wrap">
+            <img src="imagenes/descarga.png"
+                 class="main-card-img" alt="React JS Interfaces Modernas">
+            <div class="main-card-overlay">
+              <span class="tag-pill">Frontend</span>
+              <span class="tag-pill">JavaScript</span>
+            </div>
+          </div>
+          <div class="main-card-body">
+            <div class="meta-info mb-2">
+              <span><i class="bi bi-calendar3 me-1"></i>Mayo 2026</span>
+              <span><i class="bi bi-person me-1"></i>Equipo React</span>
+              <span><i class="bi bi-clock me-1"></i>5 min lectura</span>
+            </div>
+            <h3 class="main-card-title">React JS: La Biblioteca para Construir Interfaces Modernas</h3>
+            <p class="main-card-text">
+              React es una biblioteca JavaScript desarrollada por <strong>Meta</strong> que permite crear
+              interfaces de usuario dinámicas, rápidas y reutilizables mediante componentes.
+              Gracias a su <em>Virtual DOM</em> y arquitectura eficiente, React se ha convertido en
+              una de las tecnologías más utilizadas para el desarrollo frontend moderno.
+            </p>
+            <a href="art-interfaces.html" class="btn btn-info">
+              <i class="bi bi-arrow-right-circle me-2"></i>Leer Más
+            </a>
+          </div>
+        </article>
+
+        <!-- FILA 2 -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-12 col-md-6">
+            <article class="art-card h-100">
+              <div class="art-card-img-wrap">
+                <img src="imagenes/aplicaciones.webp"
+                     class="art-card-img" alt="Desarrollo React">
+                <span class="art-card-cat">Web Apps</span>
+              </div>
+              <div class="art-card-body">
+                <h5 class="art-card-title">Desarrollo de Aplicaciones Web con React</h5>
+                <p class="art-card-text">
+                  React facilita la creación de aplicaciones modernas utilizando componentes
+                  reutilizables, permitiendo interfaces más rápidas y fáciles de mantener.
+                </p>
+                <a href="art-webapps.html" class="btn btn-info btn-sm">
+                  <i class="bi bi-arrow-right me-1"></i>Leer Más
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="art-card h-100">
+              <div class="art-card-img-wrap">
+                <img src="imagenes/1.webp"
+                     class="art-card-img" alt="Curso React">
+                <span class="art-card-cat">Curso</span>
+              </div>
+              <div class="art-card-body">
+                <h5 class="art-card-title">De Cero a Experto en React</h5>
+                <p class="art-card-text">
+                  Aprende componentes, JSX, Hooks, consumo de APIs, manejo de estados y
+                  mejores prácticas para convertirte en desarrollador frontend profesional.
+                </p>
+                <a href="art-cero-experto.html" class="btn btn-info btn-sm">
+                  <i class="bi bi-arrow-right me-1"></i>Leer Más
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- FILA 3 -->
+        <div class="row g-3 mb-4">
+
+          <div class="col-12 col-md-6">
+            <article class="art-card h-100">
+              <div class="art-card-img-wrap">
+                <img src="imagenes/React-project-2-1.webp"
+                     class="art-card-img" alt="Instalación React">
+                <span class="art-card-cat">Instalación</span>
+              </div>
+              <div class="art-card-body">
+                <h5 class="art-card-title">¿Qué es React y Cómo Utilizarlo?</h5>
+                <p class="art-card-text">
+                  React permite desarrollar interfaces modernas basadas en componentes,
+                  facilitando el mantenimiento y la escalabilidad de proyectos web.
+                </p>
+                <a href="art-que-es.html" class="btn btn-info btn-sm">
+                  <i class="bi bi-arrow-right me-1"></i>Leer Más
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="art-card h-100">
+              <div class="art-card-img-wrap">
+                <img src="imagenes/image6-3-768x512.jpg"
+                     class="art-card-img" alt="Ventajas React">
+                <span class="art-card-cat">Ventajas</span>
+              </div>
+              <div class="art-card-body">
+                <h5 class="art-card-title">Ventajas de React para el Desarrollo Frontend</h5>
+                <p class="art-card-text">
+                  React destaca por su rendimiento, reutilización de componentes,
+                  gran comunidad y ecosistema de herramientas como Redux, Next.js y más.
+                </p>
+                <a href="art-ventajas.html" class="btn btn-info btn-sm">
+                  <i class="bi bi-arrow-right me-1"></i>Leer Más
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- CODE SNIPPET SECTION -->
+        <div class="code-block mb-4">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">App.jsx</span>
+          </div>
+          <pre class="code-body"><code><span class="c-kw">import</span> <span class="c-br">React</span>, { <span class="c-fn">useState</span> } <span class="c-kw">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-kw">function</span> <span class="c-fn">MiComponente</span>() {
+  <span class="c-kw">const</span> [<span class="c-br">contador</span>, <span class="c-fn">setContador</span>] = <span class="c-fn">useState</span>(<span class="c-num">0</span>);
+
+  <span class="c-kw">return</span> (
+    <span class="c-tag">&lt;div&gt;</span>
+      <span class="c-tag">&lt;h1&gt;</span>Contador: {<span class="c-br">contador</span>}<span class="c-tag">&lt;/h1&gt;</span>
+      <span class="c-tag">&lt;button</span> onClick={() =&gt; <span class="c-fn">setContador</span>(<span class="c-br">contador</span> + <span class="c-num">1</span>)}<span class="c-tag">&gt;</span>
+        Incrementar
+      <span class="c-tag">&lt;/button&gt;</span>
+    <span class="c-tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="c-kw">export default</span> <span class="c-fn">MiComponente</span>;</code></pre>
+        </div>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="col-12 col-md-4 px-2 py-2">
+
+        <!-- MENU INFORMACION -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-list-ul me-2"></i>Información</h4>
+          <div class="list-group sidebar-list">
+            <a href="index.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-house me-2"></i>Inicio
+            </a>
+            <a href="historia.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-clock-history me-2"></i>Historia de React
+            </a>
+            <a href="instalacion.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-download me-2"></i>Instalación de React
+            </a>
+            <a href="componentes.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-boxes me-2"></i>Componentes y Hooks
+            </a>
+            <a href="contacto.html" class="list-group-item list-group-item-action">
+              <i class="bi bi-diagram-3 me-2"></i>Contactos</a>
+
+          </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-play-circle me-2"></i>Video Tutorial</h4>
+          <div class="video-wrap">
+            <iframe width="100%" height="215"
+                    src="https://www.youtube.com/embed/bMknfKXIFA8"
+                    title="Curso React JS"
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-caption">Introducción completa a React JS desde cero</p>
+        </div>
+
+        <!-- STATS WIDGET -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-bar-chart me-2"></i>React en Números</h4>
+          <div class="stats-widget">
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">
+                <span>Popularidad</span><span>97%</span>
+              </div>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width:97%"></div>
+              </div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">
+                <span>Rendimiento</span><span>92%</span>
+              </div>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width:92%"></div>
+              </div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">
+                <span>Facilidad de uso</span><span>85%</span>
+              </div>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width:85%"></div>
+              </div>
+            </div>
+            <div class="stat-bar-item">
+              <div class="stat-bar-label">
+                <span>Ecosistema</span><span>99%</span>
+              </div>
+              <div class="stat-bar-track">
+                <div class="stat-bar-fill" style="width:99%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="sidebar-widget mb-4">
+          <h4 class="sidebar-widget-title"><i class="bi bi-envelope-paper me-2"></i>Formulario de Contacto</h4>
+          <form class="contact-form">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">
+                <i class="bi bi-person me-1"></i>Nombre completo
+              </label>
+              <input type="text" class="form-control" id="nombre" placeholder="Tu nombre">
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="bi bi-envelope me-1"></i>Correo electrónico
+              </label>
+              <input type="email" class="form-control" id="email" placeholder="tu@email.com">
+              <div class="form-text">No compartimos tu información personal.</div>
+            </div>
+            <div class="mb-3">
+              <label for="telefono" class="form-label">
+                <i class="bi bi-telephone me-1"></i>Teléfono
+              </label>
+              <input type="tel" class="form-control" id="telefono" placeholder="+591 000 00000">
+            </div>
+            <div class="mb-3">
+              <label for="mensaje" class="form-label">
+                <i class="bi bi-chat-dots me-1"></i>Mensaje
+              </label>
+              <textarea class="form-control" id="mensaje" rows="3" placeholder="¿En qué podemos ayudarte?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-info w-100">
+              <i class="bi bi-send me-2"></i>Enviar Mensaje
+            </button>
+          </form>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row py-4">
+
+        <!-- REACT INFO -->
+        <section class="col-md-4 col-12 mb-4">
+          <div class="footer-logo mb-3">
+            <svg width="30" height="30" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#61DAFB">
+                <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"/>
+                <circle cx="420.9" cy="296.5" r="45.7"/>
+              </g>
+            </svg>
+            <span class="ms-2 fw-bold" style="color:var(--react-blue);font-size:1.2rem">React JS</span>
+          </div>
+          <p class="footer-desc">
+            React es una biblioteca JavaScript de código abierto desarrollada por
+            <strong>Meta</strong>, diseñada para construir interfaces de usuario rápidas,
+            dinámicas y escalables mediante componentes reutilizables.
+          </p>
+          <cite class="footer-cite">
+            <i class="bi bi-book me-1"></i>Fuente: Documentación Oficial de React
+          </cite>
+          <div class="footer-social mt-3">
+            <a href="https://x.com/?lang=es" class="social-btn-sm"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://github.com/?locale=es-419" class="social-btn-sm"><i class="bi bi-github"></i></a>
+            <a href="https://www.youtube.com/" class="social-btn-sm"><i class="bi bi-youtube"></i></a>
+            <a href="https://discord.com/" class="social-btn-sm"><i class="bi bi-discord"></i></a>
+          </div>
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Navegación</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-chevron-right me-1"></i>Inicio</a></li>
+            <li><a href="historia.html"><i class="bi bi-chevron-right me-1"></i>Historia</a></li>
+            <li><a href="instalacion.html"><i class="bi bi-chevron-right me-1"></i>Instalación</a></li>
+            <li><a href="componentes.html"><i class="bi bi-chevron-right me-1"></i>Componentes</a></li>
+            <li><a href="contacto.html"><i class="bi bi-chevron-right me-1"></i>Contactos</a></li>
+          </ul>
+        </section>
+
+        <!-- RECURSOS -->
+        <section class="col-md-2 col-6 mb-4">
+          <h5 class="footer-col-title">Recursos</h5>
+          <ul class="footer-links">
+            <li><i class="bi bi-chevron-right me-1"></i>React Docs</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Next.js</li>
+            <li><i class="bi bi-chevron-right me-1"></i>Redux</li>
+            <li><i class="bi bi-chevron-right me-1"></i>React Router</li>
+            <li><i class="bi bi-chevron-right me-1"></i>GitHub</li>
+          </ul>
+        </section>
+
+        <!-- MAPA -->
+        <section class="col-md-4 col-12 mb-4">
+          <h5 class="footer-col-title"><i class="bi bi-geo-alt me-1"></i>Ubicación</h5>
+          <div class="footer-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3516.717751326489!2d-68.13659284373955!3d-16.498241476302233!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2076af1ebd27%3A0x27a95c97aefd8f4a!2sUniversidad%20Boliviana%20De%20Inform%C3%A1tica%20Sub%20Sede%20La%20Paz!5e1!3m2!1ses!2sus!4v1773839171794!5m2!1ses!2sus"
+              width="100%" height="180" style="border:0;" allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <p class="footer-address mt-2">
+            <i class="bi bi-building me-1"></i>Universidad Boliviana de Informática · La Paz, Bolivia
+          </p>
+        </section>
+
+      </div>
+
+      <!-- FOOTER BOTTOM -->
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <p class="footer-copy">
+              &copy; 2026 Desarrollado por <strong>Juan Pablo Mamani Espejo</strong> |
+              Universidad Boliviana de Informática | Ingeniería de Sistemas | Gestión 2026
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <span class="footer-tech">
+              Hecho con <i class="bi bi-heart-fill text-danger mx-1"></i> y
+              <span style="color:var(--react-blue)">React JS</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // LOADER
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.style.display = 'none', 500);
+      }, 1200);
+    });
+
+    // PARTICLES BG
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const bg = document.getElementById('particles-bg');
+    bg.appendChild(canvas);
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0.25';
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = Array.from({length: 55}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.5,
+      dx: (Math.random() - 0.5) * 0.4,
+      dy: (Math.random() - 0.5) * 0.4,
+    }));
+
+    function animParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#61DAFB';
+        ctx.fill();
+      });
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.art-card, .main-card, .sidebar-widget, .code-block').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    // STAT BARS ANIMATION
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.stat-bar-fill').forEach(bar => {
+            bar.style.width = bar.style.width;
+          });
+        }
+      });
+    });
+    document.querySelectorAll('.stats-widget').forEach(el => barObserver.observe(el));
+  </script>
+
+  </body>
+</html>

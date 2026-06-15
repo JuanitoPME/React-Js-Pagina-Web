@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Quicksand:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@font-face {
+  font-family: airstrike; /* nombre de la fuente a usar */
+  src: url(fuentes/airstrike.ttf); /* url del la fuente */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root{
+--react-blue:#61DAFB;
+--react-dark:#20232A;
+--react-gray:#282C34;
+--react-light:#F8F9FA;
+--white:#FFFFFF;
+}
+
+/* ==========================
+ESTILOS GENERALES
+========================== */
+
+body{
+background:var(--react-dark);
+color:var(--white);
+font-family:'Montserrat', sans-serif;
+}
+
+a{
+text-decoration:none;
+}
+
+h1,h2,h3,h4,h5{
+color:var(--react-blue);
+font-weight:600;
+}
+
+/* ==========================
+HEADER
+========================== */
+
+header{
+background:var(--react-gray);
+border-radius:15px;
+box-shadow:0 0 15px rgba(97,218,251,.2);
+}
+
+#logo img{
+max-height:140px;
+transition:.4s;
+}
+
+#logo img:hover{
+transform:scale(1.05);
+}
+
+/* ==========================
+NAVBAR
+========================== */
+
+.navbar{
+background:transparent !important;
+}
+
+.nav-link{
+color:var(--react-blue) !important;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-link:hover{
+color:white !important;
+}
+
+.dropdown-menu{
+background:var(--react-gray);
+border:1px solid var(--react-blue);
+}
+
+.dropdown-item{
+color:white;
+}
+
+.dropdown-item:hover{
+background:var(--react-blue);
+color:var(--react-dark);
+}
+
+/* ==========================
+BOTONES
+========================== */
+
+.btn-info{
+background:var(--react-blue);
+color:var(--react-dark);
+border:none;
+font-weight:600;
+}
+
+.btn-info:hover{
+background:white;
+color:var(--react-dark);
+}
+
+.btn-outline-info{
+border-color:var(--react-blue);
+color:var(--react-blue);
+}
+
+.btn-outline-info:hover{
+background:var(--react-blue);
+color:var(--react-dark);
+}
+
+/* ==========================
+MAIN
+========================== */
+
+main{
+background:var(--react-light);
+border-radius:15px;
+color:#333;
+padding:20px;
+}
+
+/* ==========================
+CARDS
+========================== */
+
+.card{
+border:none;
+overflow:hidden;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 30px rgba(97,218,251,.35);
+}
+
+.card-img-top{
+height:250px;
+object-fit:cover;
+}
+
+.card-title{
+color:var(--react-blue);
+font-weight:700;
+}
+
+.card-body{
+padding:20px;
+}
+
+/* ==========================
+SIDEBAR
+========================== */
+
+aside h4{
+color:var(--react-blue);
+margin-bottom:15px;
+}
+
+.list-group-item{
+background:var(--react-gray);
+color:white;
+border:none;
+margin-bottom:2px;
+}
+
+.list-group-item:hover{
+background:var(--react-blue);
+color:var(--react-dark);
+}
+
+/* ==========================
+FORMULARIO
+========================== */
+
+.form-control{
+border:1px solid #ccc;
+padding:10px;
+}
+
+.form-control:focus{
+border-color:var(--react-blue);
+box-shadow:0 0 10px rgba(97,218,251,.4);
+}
+
+.form-label{
+color:#333;
+font-weight:500;
+}
+
+/* ==========================
+VIDEO
+========================== */
+
+iframe{
+width:100%;
+border-radius:10px;
+}
+
+/* ==========================
+REDES SOCIALES
+========================== */
+
+#botones img{
+width:35px;
+transition:.3s;
+}
+
+#botones img:hover{
+transform:scale(1.15);
+}
+
+.list-group-horizontal .list-group-item{
+background:transparent;
+}
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+background:var(--react-gray);
+margin-top:20px;
+border-radius:15px;
+padding:25px;
+}
+
+footer h3{
+color:var(--react-blue);
+}
+
+footer p{
+text-align:justify;
+}
+
+footer cite{
+color:var(--react-blue);
+}
+
+footer .list-group-item{
+background:transparent;
+color:white;
+}
+
+footer .list-group-item:hover{
+background:var(--react-blue);
+color:var(--react-dark);
+}
+
+/* ==========================
+COPYRIGHT
+========================== */
+
+small{
+color:white;
+display:block;
+padding:15px;
+font-size:.9rem;
+}
+
+/* ==========================
+EFECTOS
+========================== */
+
+.fb-like{
+margin-top:10px;
+}
+
+html{
+scroll-behavior:smooth;
+}

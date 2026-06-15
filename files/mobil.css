@@ -1,0 +1,10 @@
+/*Hoja de estilos para dispositivo moviles*/
+
+header, main, footer{width:100%; display:block; margin:0 0 10px 0;}
+
+main section, main aside{ width:100%; display:block; margin:0 0 10px 0;}
+
+footer section {width:100%; float:none; display:block;}
+
+body.contacto izquierda, body.contacto derecha{width:100%; float:none; display:block;}
+
